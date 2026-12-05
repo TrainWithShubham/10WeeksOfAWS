@@ -6,4 +6,21 @@
       "Action": [
         "s3:ListAllMyBuckets"
       ],
-      "Resource":
+      "Resource": "*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::kirti-10weeksofaws-training-bucket"
+    },
+    {
+      "Effect": "Allow",
+      "Action":[
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::kirti-10weeksofaws-training-bucket/*"
+    }
+  ]
+}
