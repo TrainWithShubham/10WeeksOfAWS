@@ -1,0 +1,137 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="rcF9LvVDQfaSlUHrXTBe">
+    <mxGraphModel dx="1483" dy="951" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart TB\n    subgraph Problem[\&quot;PROBLEM: ONE SHARED AWS ACCOUNT\&quot;]\n        P1[\&quot;Dev | Test | Prod | Security | Finance\\n• Shared permissions • Large blast radius\\n• Mixed billing • Difficult governance\&quot;]\n    end\n\n    subgraph Org[\&quot;TARGET: AWS ORGANIZATION (All Features Enabled)\&quot;]\n        Root[\&quot;ROOT (Top Hierarchy Container)\&quot;]\n        Mgmt[\&quot;CloudAdhar-Management (Management Account)\\n• Organizations administration\\n• IAM Identity Center administration\\n• Consolidated billing (Payer)\&quot;]\n        \n        subgraph DevOU[\&quot;Dev-Env OU (Guardrail SCP: DenyS3BucketCreation)\&quot;]\n            DevAfter[\&quot;CloudAdhar-Dev\\n(After SCP Move: Inherits Deny SCP)\&quot;]\n        end\n        \n        DevBefore[\&quot;CloudAdhar-Dev\\n(Before SCP Move: Under Root)\&quot;]\n        SSO[\&quot;IAM Identity Center (ap-south-1)\\nUser: cloudadhar-demo (MFA) -&gt; CloudAdhar-Admin\&quot;]\n        \n        Root --&gt; Mgmt\n        Root --&gt; DevOU\n        Root --&gt; DevBefore\n        DevBefore -- \&quot;1. Move Account into OU\&quot; --&gt; DevAfter\n        SSO -- \&quot;2. Temporary STS Session (AWSReservedSSO)\&quot; --&gt; DevAfter\n        DevAfter -. \&quot;3. Consolidated Billing\&quot; .-&gt; Mgmt\n    end\n\n    subgraph Flow[\&quot;PERMISSION EVALUATION FLOW\&quot;]\n        F1[\&quot;Identity Center: Allow s3:CreateBucket + Dev-Env SCP: Explicit Deny s3:CreateBucket = FINAL RESULT: DENY\&quot;]\n    end\n&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="UA-maFg5QRxbRwA-go9m-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="PERMISSION EVALUATION FLOW" mermaidId="n:Flow" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="PERMISSION EVALUATION FLOW" id="UA-maFg5QRxbRwA-go9m-2">
+          <mxCell parent="UA-maFg5QRxbRwA-go9m-1" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#ECFEFF;strokeColor=#22D3EE;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="264" width="228" x="30" y="396" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Identity Center: Allow s3:CreateBucket + Dev-Env SCP: Explicit Deny s3:CreateBucket = FINAL RESULT: DENY" mermaidId="n:F1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Identity Center: Allow s3:CreateBucket + Dev-Env SCP: Explicit Deny s3:CreateBucket = FINAL RESULT: DENY" id="UA-maFg5QRxbRwA-go9m-3">
+          <mxCell parent="UA-maFg5QRxbRwA-go9m-2" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="192" width="152" x="24" y="48" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="TARGET: AWS ORGANIZATION (All Features Enabled)" mermaidId="n:Org" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="TARGET: AWS ORGANIZATION (All Features Enabled)" id="UA-maFg5QRxbRwA-go9m-4">
+          <mxCell parent="UA-maFg5QRxbRwA-go9m-1" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#F0FDFA;strokeColor=#2DD4BF;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="995" width="591" x="298" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Dev-Env OU (Guardrail SCP: DenyS3BucketCreation)" mermaidId="n:DevOU" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FFF7ED;strokeColor=#FB923C;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Dev-Env OU (Guardrail SCP: DenyS3BucketCreation)" id="UA-maFg5QRxbRwA-go9m-5">
+          <mxCell parent="UA-maFg5QRxbRwA-go9m-4" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FFF7ED;strokeColor=#FB923C;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="180" width="320" x="214" y="443" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="CloudAdhar-Dev&#xa;(After SCP Move: Inherits Deny SCP)" mermaidId="n:DevAfter" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="CloudAdhar-Dev&#xa;(After SCP Move: Inherits Deny SCP)" id="UA-maFg5QRxbRwA-go9m-6">
+          <mxCell parent="UA-maFg5QRxbRwA-go9m-5" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="108" width="152" x="24" y="48" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="ROOT (Top Hierarchy Container)" mermaidId="n:Root" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="ROOT (Top Hierarchy Container)" id="UA-maFg5QRxbRwA-go9m-7">
+          <mxCell parent="UA-maFg5QRxbRwA-go9m-4" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="415" y="48" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="CloudAdhar-Management (Management Account)&#xa;• Organizations administration&#xa;• IAM Identity Center administration&#xa;• Consolidated billing (Payer)" mermaidId="n:Mgmt" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="CloudAdhar-Management (Management Account)&#xa;• Organizations administration&#xa;• IAM Identity Center administration&#xa;• Consolidated billing (Payer)" id="UA-maFg5QRxbRwA-go9m-8">
+          <mxCell parent="UA-maFg5QRxbRwA-go9m-4" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="234" width="152" x="404" y="737" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="CloudAdhar-Dev&#xa;(Before SCP Move: Under Root)" mermaidId="n:DevBefore" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="CloudAdhar-Dev&#xa;(Before SCP Move: Under Root)" id="UA-maFg5QRxbRwA-go9m-9">
+          <mxCell parent="UA-maFg5QRxbRwA-go9m-4" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="310" y="208" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="IAM Identity Center (ap-south-1)&#xa;User: cloudadhar-demo (MFA) -&gt; CloudAdhar-Admin" mermaidId="n:SSO" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="IAM Identity Center (ap-south-1)&#xa;User: cloudadhar-demo (MFA) -&gt; CloudAdhar-Admin" id="UA-maFg5QRxbRwA-go9m-10">
+          <mxCell parent="UA-maFg5QRxbRwA-go9m-4" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="129" width="152" x="83" y="187" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:Root-&gt;Mgmt#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.72;exitY=0.99;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="UA-maFg5QRxbRwA-go9m-11">
+          <mxCell edge="1" parent="UA-maFg5QRxbRwA-go9m-4" source="UA-maFg5QRxbRwA-go9m-7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.72;exitY=0.99;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="UA-maFg5QRxbRwA-go9m-8">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="524" y="145" />
+                <mxPoint x="546" y="145" />
+                <mxPoint x="546" y="707" />
+                <mxPoint x="502" y="707" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:Root-&gt;DevOU#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.42;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="UA-maFg5QRxbRwA-go9m-12">
+          <mxCell edge="1" parent="UA-maFg5QRxbRwA-go9m-4" source="UA-maFg5QRxbRwA-go9m-7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.5;exitY=0.99;entryX=0.42;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="UA-maFg5QRxbRwA-go9m-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="491" y="157" />
+                <mxPoint x="519" y="157" />
+                <mxPoint x="519" y="403" />
+                <mxPoint x="348" y="403" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" mermaidId="e:Root-&gt;DevBefore#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.29;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="" id="UA-maFg5QRxbRwA-go9m-13">
+          <mxCell edge="1" parent="UA-maFg5QRxbRwA-go9m-4" source="UA-maFg5QRxbRwA-go9m-7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;exitX=0.29;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" target="UA-maFg5QRxbRwA-go9m-9">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="459" y="145" />
+                <mxPoint x="386" y="145" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="1. Move Account into OU" mermaidId="e:DevBefore-&gt;DevAfter#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="1. Move Account into OU" id="UA-maFg5QRxbRwA-go9m-14">
+          <mxCell edge="1" parent="UA-maFg5QRxbRwA-go9m-4" source="UA-maFg5QRxbRwA-go9m-9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.64;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="UA-maFg5QRxbRwA-go9m-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="386" y="391" />
+                <mxPoint x="336" y="391" />
+                <mxPoint x="336" y="433" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="2. Temporary STS Session (AWSReservedSSO)" mermaidId="e:SSO-&gt;DevAfter#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=1;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="2. Temporary STS Session (AWSReservedSSO)" id="UA-maFg5QRxbRwA-go9m-15">
+          <mxCell edge="1" parent="UA-maFg5QRxbRwA-go9m-4" source="UA-maFg5QRxbRwA-go9m-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=1;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="UA-maFg5QRxbRwA-go9m-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="159" y="391" />
+                <mxPoint x="292" y="391" />
+                <mxPoint x="292" y="433" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="3. Consolidated Billing" mermaidId="e:DevAfter-&gt;Mgmt#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="3. Consolidated Billing" id="UA-maFg5QRxbRwA-go9m-16">
+          <mxCell edge="1" parent="UA-maFg5QRxbRwA-go9m-4" source="UA-maFg5QRxbRwA-go9m-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="UA-maFg5QRxbRwA-go9m-8">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="314" y="632" />
+                <mxPoint x="314" y="707" />
+                <mxPoint x="459" y="707" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="PROBLEM: ONE SHARED AWS ACCOUNT" mermaidId="n:Problem" mermaidBaseStyle="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FDF4FF;strokeColor=#E879F9;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="PROBLEM: ONE SHARED AWS ACCOUNT" id="UA-maFg5QRxbRwA-go9m-17">
+          <mxCell parent="UA-maFg5QRxbRwA-go9m-1" style="html=1;whiteSpace=nowrap;strokeWidth=1;verticalAlign=top;fillColor=#FDF4FF;strokeColor=#E879F9;fontColor=#000000;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="222" width="275" x="929" y="417" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Dev | Test | Prod | Security | Finance&#xa;• Shared permissions • Large blast radius&#xa;• Mixed billing • Difficult governance" mermaidId="n:P1" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Dev | Test | Prod | Security | Finance&#xa;• Shared permissions • Large blast radius&#xa;• Mixed billing • Difficult governance" id="UA-maFg5QRxbRwA-go9m-18">
+          <mxCell parent="UA-maFg5QRxbRwA-go9m-17" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffffff;strokeColor=#28253D;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="150" width="152" x="24" y="48" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
